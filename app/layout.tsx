@@ -4,7 +4,7 @@ import './globals.css'
 
 const geist = Geist({ subsets: ['latin'] })
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://filmrate.vercel.app'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://filmrate-eta.vercel.app'
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
