@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Geist } from 'next/font/google'
+import Header from "@/app/components/Header"
 import './globals.css'
 
 const geist = Geist({ subsets: ['latin'] })
@@ -36,7 +37,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <head>
       </head>
-      <body className={geist.className}>{children}</body>
+      <body className={geist.className}>
+        <Header />
+        {children}
+        </body>
     </html>
   )
 }
