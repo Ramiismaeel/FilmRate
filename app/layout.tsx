@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Geist } from 'next/font/google'
 import Header from "@/app/components/Header"
 import './globals.css'
@@ -34,13 +35,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-      </head>
-      <body className={geist.className}>
-        <Header />
-        {children}
-        </body>
-    </html>
+    <>    
+      <html lang="en">
+        <head>
+        </head>
+        <body className={geist.className}>
+          <Header />
+          {children}
+          </body>
+      </html>
+      <SpeedInsights />
+    </>
   )
 }
