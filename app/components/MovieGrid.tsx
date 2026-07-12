@@ -9,7 +9,7 @@ type Props =
 export default function MovieGrid({ variant, items, loading, onSelect }: Props) {
   if (loading) {
     return (
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+      <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
         {Array.from({ length: 10 }).map((_, i) => <SkeletonCard key={i} />)}
       </div>
     )
