@@ -35,16 +35,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>    
-      <html lang="en">
-        <head>
-        </head>
-        <body className={geist.className}>
-          <Header />
-          {children}
-          </body>
-      </html>
-      <SpeedInsights />
-    </>
+    <html lang="en">
+      <head>
+      </head>
+      <body className={geist.className}>
+        <Header />
+        {children}
+        <SpeedInsights />
+      </body>
+    </html>
   )
 }
