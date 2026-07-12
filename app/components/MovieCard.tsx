@@ -3,16 +3,16 @@ import type { OmdbMovie, OmdbSearchResult } from '@/app/lib/types'
 import RatingBadge from './RatingBadge'
 
 type Props =
-  | { variant: 'featured'; movie: OmdbMovie }
-  | { variant: 'search'; movie: OmdbSearchResult }
+  | { variant: 'featured'; movie: OmdbMovie; onSelect: (id: string) => void }
+  | { variant: 'search'; movie: OmdbSearchResult; onSelect: (id: string) => void }
 
 export default function MovieCard(props: Props) {
-  const { movie, variant } = props
+  const { movie, variant, onSelect } = props
   const hasPoster = movie.Poster && movie.Poster !== 'N/A'
   const isFull = variant === 'featured'
 
   return (
-    <article className="group rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800
+    <article onClick={() => onSelect(movie.imdbID)} className="group rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800
                         hover:border-zinc-600 transition-all duration-300 hover:shadow-2xl
                         hover:shadow-black/50 hover:-translate-y-1">
       {/* Poster */}

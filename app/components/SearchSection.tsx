@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react'
 import type { OmdbMovie, OmdbSearchResult, MediaType } from '@/app/lib/types'
 import SearchBar from './SearchBar'
 import MovieGrid from './MovieGrid'
+import MovieModal from './MovieModal'
 
 interface Props {
   featuredMovies: OmdbMovie[]
@@ -16,6 +17,7 @@ export default function SearchSection({ featuredMovies }: Props) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [total, setTotal] = useState(0)
+  const [selectedId, setSelectedId] = useState<string | null>(null)
 
   const search = useCallback(async (q: string, t: string) => {
     if (!q.trim()) { setResults([]); return }
@@ -72,13 +74,16 @@ export default function SearchSection({ featuredMovies }: Props) {
           <p className="text-zinc-400 text-sm mb-4">
             {loading ? 'Searching...' : error ?? `${total} results for "${query}"`}
           </p>
-          <MovieGrid items={results} loading={loading} variant="search" />
+          <MovieGrid items={results} loading={loading} variant="search" onSelect={setSelectedId} />
         </section>
       ) : (
         <section>
           <h2 className="text-lg font-semibold text-zinc-300 mb-4">⭐ Featured</h2>
-          <MovieGrid items={featuredMovies} loading={false} variant="featured" />
+          <MovieGrid items={featuredMovies} loading={false} variant="featured" onSelect={setSelectedId} />
         </section>
+      )}
+       {selectedId && (
+        <MovieModal imdbID={selectedId} onClose={() => setSelectedId(null)} />
       )}
     </div>
   )
